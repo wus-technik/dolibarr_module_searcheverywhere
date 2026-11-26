@@ -2,6 +2,11 @@
 
 ## NOT RELEASED
 
+- NEW : Einstellung „Diese Firmen nicht durchsuchen“ (`SEARCHEVERYWHERE_EXCLUDE_ENTITIES`, je Firma): Die globale Suche
+  blendet Treffer aus den eingetragenen Firmen aus; die eigene Firma wird nie ausgeschlossen. Leer = Verhalten wie bisher.
+  Zusammen mit „Nur Daten in aktueller Entität durchsuchen“ in Infra: Technik, Consulting, Services und LWL finden alles
+  außer Infra (Wert 6), Infra findet nur Infra (Klärungsliste J4) - *26/11/2026*
+
 
 
 ## 2.4

@@ -40,6 +40,7 @@
 	dol_include_once('/commande/class/commande.class.php');
 	dol_include_once('/fourn/class/fournisseur.commande.class.php');
 	dol_include_once('/expedition/class/expedition.class.php');
+	dol_include_once('/searcheverywhere/lib/searcheverywhere.lib.php');
 	if (isModEnabled('of')) dol_include_once('/of/class/ordre_fabrication_asset.class.php');
 	if (isModEnabled('nomenclature')) dol_include_once('/nomenclature/class/nomenclature.class.php');
 	if (isModEnabled('workstationatm')) dol_include_once('/workstationatm/class/workstation.class.php');
@@ -277,7 +278,8 @@ switch ($get) {
 	}
 		$sql = 'SELECT DISTINCT '.$id_field.' as rowid FROM '.$table[0].' '.$sql_join.' WHERE ('.$sql_where.') ';
 		if ($type == 'user' && empty($user->admin)) $sql.= 'AND '.$table[0].'.statut = '.User::STATUS_ENABLED.' ';
-		if (getDolGlobalString('SEARCHEVERYWHERE_SEARCH_ONLY_IN_ENTITY')) $sql.= 'AND '.$table[0].'.entity = '.$conf->entity.' ';
+		// Firmenfilter: "nur aktuelle Firma" (z. B. Infra) oder ausgeschlossene Firmen (z. B. Infra aus Technik-Sicht)
+		$sql.= searcheverywhereEntityFilterSql($table[0].'.entity', (int) $conf->entity, (bool) getDolGlobalString('SEARCHEVERYWHERE_SEARCH_ONLY_IN_ENTITY'), getDolGlobalString('SEARCHEVERYWHERE_EXCLUDE_ENTITIES'));
 		// Expedition::fetch() lädt nur Lieferungen aus getEntity('expedition'); Treffer aus anderen
 		// Mandanten scheiterten dort ("no expedition found", Sentry DOLIBARR-4F) und belegten Plätze im LIMIT
 		if ($type == 'expedition') $sql.= 'AND '.$table[0].'.entity IN ('.getEntity('expedition').') ';
