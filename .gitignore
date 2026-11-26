@@ -1,3 +1,7 @@
 .buildpath
 .project
 .settings/
+
+# Testwerkzeuge (dev/tools: composer install) und PHPUnit-Cache
+/dev/tools/vendor/
+/.phpunit.cache/
