@@ -23,3 +23,5 @@ searcheverywhereNoSetupRequired=Aucune configuration requise
 searcheverywhereSearchOnlyInEntity=Rechercher uniquement les données de l'entité dans laquelle on se trouve
 SEARCHEVERYWHERE_SEARCH_PREVIEW=Utiliser la recherche avec preview
 SEARCHEVERYWHERE_SEARCH_PREVIEW_HELP = Utilisable seulement si la recherche est placée sur le menu de gauche. Attention : cette option peut ralentir le serveur de Base de données.
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES = Ne pas rechercher dans ces entités
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES_HELP = Identifiants d'entité séparés par des virgules (ex. 6). L'entité courante n'est jamais exclue. Uniquement si « Rechercher uniquement les données de l'entité » est désactivé.

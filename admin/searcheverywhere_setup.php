@@ -47,6 +47,17 @@ $action = GETPOST('action', 'alpha');
 /*
  * Actions
  */
+if ($action == 'set_exclude_entities') {
+	// Nur Firmennummern speichern ("6" oder "6,7"); leer = keine Firma ausschließen
+	$excludeEntities = implode(',', searcheverywhereParseEntityList(GETPOST('SEARCHEVERYWHERE_EXCLUDE_ENTITIES', 'alphanohtml')));
+	if (dolibarr_set_const($db, 'SEARCHEVERYWHERE_EXCLUDE_ENTITIES', $excludeEntities, 'chaine', 0, '', $conf->entity) > 0) {
+		setEventMessages($langs->trans("SetupSaved"), null, 'mesgs');
+	} else {
+		setEventMessages($langs->trans("Error"), null, 'errors');
+	}
+	header("Location: ".$_SERVER["PHP_SELF"]);
+	exit;
+}
 
 /*
  * View
@@ -86,6 +97,19 @@ print '<td>'.$langs->trans("searcheverywhereSearchOnlyInEntity").'</td>';
 print '<td align="center" width="20">&nbsp;</td>';
 print '<td align="center" width="300">';
 print ajax_constantonoff('SEARCHEVERYWHERE_SEARCH_ONLY_IN_ENTITY');
+print '</td></tr>';
+
+$var=!$var;
+print '<tr '.$bc[$var].'>';
+print '<td>'.$langs->trans("SEARCHEVERYWHERE_EXCLUDE_ENTITIES").'<br><small>'.$langs->trans("SEARCHEVERYWHERE_EXCLUDE_ENTITIES_HELP").'</small></td>';
+print '<td align="center" width="20">&nbsp;</td>';
+print '<td align="center" width="300">';
+print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+print '<input type="hidden" name="token" value="'.newToken().'">';
+print '<input type="hidden" name="action" value="set_exclude_entities">';
+print '<input type="text" class="maxwidth100" name="SEARCHEVERYWHERE_EXCLUDE_ENTITIES" value="'.dol_escape_htmltag(getDolGlobalString('SEARCHEVERYWHERE_EXCLUDE_ENTITIES')).'"> ';
+print '<input type="submit" class="button small" value="'.dol_escape_htmltag($langs->trans("Modify")).'">';
+print '</form>';
 print '</td></tr>';
 
 $var=!$var;

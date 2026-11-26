@@ -1,0 +1,16 @@
+{
+	"name": "wus-technik/dolibarr-module-searcheverywhere-dev",
+	"description": "Entwicklungswerkzeuge für searcheverywhere (PHPUnit). Nur für Tests, wird nicht ausgerollt.",
+	"type": "project",
+	"license": "proprietary",
+	"require": {
+		"php": ">=8.1",
+		"phpunit/phpunit": "^11.5"
+	},
+	"config": {
+		"platform": {
+			"php": "8.3.0"
+		},
+		"sort-packages": true
+	}
+}

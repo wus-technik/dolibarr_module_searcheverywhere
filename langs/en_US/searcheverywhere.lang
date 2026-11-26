@@ -21,3 +21,5 @@ SearcheverywhereAbout=About
 searcheverywhereSetup=Setup
 searcheverywhereNoSetupRequired=No setup required
 searcheverywhereSearchOnlyInEntity=Search only data for current entity
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES = Do not search these entities
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES_HELP = Entity IDs, comma separated (e.g. 6). The current entity is never excluded. Only applies when "Search only data for current entity" is off.
