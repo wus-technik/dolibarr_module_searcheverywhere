@@ -22,3 +22,5 @@ searcheverywhereSetup=Configuración
 searcheverywhereNoSetupRequired=No se requiere configuración alguna
 searcheverywhereSearchOnlyInEntity=Buscar solamente los datos de la entidad actual
 SEARCHEVERYWHERE_SEARCH_PREVIEW=Previsualización de la búsqueda
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES = No buscar en estas entidades
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES_HELP = IDs de entidad separados por comas (p. ej. 6). La entidad actual nunca se excluye. Solo si «Buscar solamente los datos de la entidad actual» está desactivado.

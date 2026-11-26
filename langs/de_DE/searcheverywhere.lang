@@ -24,3 +24,5 @@ searcheverywhereSearchOnlyInEntity = Nur Daten in aktueller Entität durchsuchen
 Module104790Name = Globale Suche
 SEARCHEVERYWHERE_SEARCH_PREVIEW = Die Suche mit preview nutzen
 SEARCHEVERYWHERE_SEARCH_PREVIEW_HELP = Nur verwendbar, wenn die Suche auf dem linken Menü platziert ist. Achtung: Diese Option kann den Datenbankserver verlangsamen.
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES = Diese Firmen nicht durchsuchen
+SEARCHEVERYWHERE_EXCLUDE_ENTITIES_HELP = Firmennummern, durch Komma getrennt (z. B. 6). Die eigene Firma wird nie ausgeschlossen. Wirkt nur, wenn „Nur Daten in aktueller Entität durchsuchen“ aus ist.
